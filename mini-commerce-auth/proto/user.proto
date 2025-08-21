@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+option go_package = "./pb";
+
+enum Role {
+    CUSTOMER = 0;   
+    MERCHANT = 1;
+}
+message User{
+    string uid = 1;
+    string email = 2;
+    Role   role = 3;
+    int64  balance = 4;
+    string password = 5;
+
+}
+
+
+message RegisterRequest{
+    string email = 1;
+    string password = 2;
+    Role   role = 3;
+    int64  balance = 4;
+}
+
+
+message RegisterResponse{
+    string register_message = 1;
+    User user = 2;
+}
+
+message LoginRequest{
+    string email = 1;
+    string password = 2;
+}
+
+message LoginResponse{
+    string login_mesage = 1;
+    string Token = 2;
+    User user = 3;
+}
+
+message AuthRequest{
+    string access_token = 1;
+    string role  = 2;
+}
+
+message AuthResponse{
+    bool verified = 1;
+    User user = 2;
+}
+
+message UpdateUserRequest{
+    string uid = 1;
+    string email = 2;
+    Role   role = 3;
+    int64  balance = 4;
+    string password = 5;
+}
+
+message UpdateUserResponse{
+    string response = 1;
+    User user = 2;
+}

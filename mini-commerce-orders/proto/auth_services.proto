@@ -1,0 +1,32 @@
+syntax = "proto3";
+package pb;
+import "user.proto";
+import "google/api/annotations.proto";
+
+option go_package = "./pb";
+
+service UserService {
+    rpc Register (RegisterRequest) returns (RegisterResponse){
+        option (google.api.http) = {
+            post: "/v1/user/register"
+            body: "*"
+        };
+    };
+
+    rpc Login (LoginRequest) returns (LoginResponse){
+        option (google.api.http) = {
+            post: "/v1/user/login"
+            body: "*"
+        };
+    };
+
+    rpc UpdateUser (UpdateUserRequest) returns (UpdateUserResponse){
+        option (google.api.http) = {
+            patch: "/v1/user/{uid}"
+            body: "*"
+        };
+    };
+
+    rpc Auth(AuthRequest) returns (AuthResponse){}
+
+}

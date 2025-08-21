@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+option go_package = "./pb";
+
+
+
+message Product{
+    string name = 1;
+    string description = 2;
+    double  price = 3;
+    string  merchant_id = 4;
+    string product_id = 5;
+}
+
+message GetProductRequest{
+    string product_id = 1;
+    string name = 2;
+    string merchant_id = 3;
+    float min_price = 4;
+    float max_price = 5;
+    int32 pageNumber = 6;
+    int32 pageSize = 7; 
+}
+
+message GetProductResponse{
+    string Response = 1;
+    repeated Product products = 2;
+}
+
+message CreateProductRequest{
+    string name = 1;
+    string description = 2;
+    float  price = 3;
+    string  merchant_id = 4;
+    string access_token = 5;
+}
+
+message CreateProductResponse{
+    string Response = 1;
+    Product product =2;
+}
+
+
+
+
+message UpdateProductRequest{
+    string product_id = 1;
+    string name = 2;
+    string description = 3;
+    float  price = 4;
+    string access_token = 5;
+
+}
+
+message UpdateProductResponse{
+    string Response = 1;
+    Product product = 2;
+}
+
+
+
+message DeleteProductRequest{
+    string product_id = 1;
+    string access_token = 5;
+
+}
+
+message DeleteProductResponse{
+    string Response = 1;
+}

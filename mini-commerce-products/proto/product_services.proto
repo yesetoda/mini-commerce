@@ -1,0 +1,36 @@
+syntax = "proto3";
+package pb;
+import "product.proto";
+import "google/api/annotations.proto";
+
+option go_package = "./pb";
+
+service ProductService {
+
+    rpc GetProducts (GetProductRequest) returns (GetProductResponse){
+        option (google.api.http) = {
+            get: "/v1/products"
+        };
+    };
+
+    rpc CreateProduct (CreateProductRequest) returns (CreateProductResponse){
+        option (google.api.http) = {
+            post: "/v1/products"
+            body: "*"
+        };
+    };
+
+    rpc UpdateProduct (UpdateProductRequest) returns (UpdateProductResponse){
+        option (google.api.http) = {
+            patch: "/v1/products/{product_id}"
+            body: "*"
+        };
+    };
+    rpc DeleteProduct (DeleteProductRequest) returns (DeleteProductResponse){
+        option (google.api.http) = {
+            delete: "/v1/products/{product_id}"
+        };
+    };
+}
+
+

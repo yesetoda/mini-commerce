@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+option go_package = "./pb";
+
+import "google/protobuf/timestamp.proto";
+
+
+enum OrderStatus {
+    PENDING = 0;
+    COMPLETED = 1;
+    CANCELED = 2;
+}
+
+message Order{
+    string order_id = 1;
+    string product_id = 2;
+    string customer_id = 3;
+    string merchant_id = 4;
+    int32 quantity = 5;
+    float total_price = 6;
+    OrderStatus status = 7;
+    google.protobuf.Timestamp created_at = 8;
+    google.protobuf.Timestamp updated_at = 9;
+}
